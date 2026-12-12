@@ -1,0 +1,189 @@
+name: ModeratorPro
+main: com.modpro.ModeratorPro
+version: 1.0.0
+api-version: '1.20'
+description: Gelişmiş moderasyon sistemi (Discord webhook, GUI, izin sistemi)
+authors: [ModeratorPro]
+
+commands:
+  ban:
+    description: Oyuncuyu kalıcı yasaklar
+    usage: "/ban <oyuncu> [-s] [sebep]"
+  tempban:
+    description: Oyuncuyu süreli yasaklar
+    usage: "/tempban <oyuncu> <süre> [-s] [sebep]"
+  ipban:
+    description: IP adresini yasaklar
+    usage: "/ipban <oyuncu|ip> [süre] [-s] [sebep]"
+  unban:
+    description: Yasağı kaldırır
+    usage: "/unban <oyuncu>"
+  unbanip:
+    description: IP yasağını kaldırır
+    usage: "/unbanip <oyuncu|ip>"
+  mute:
+    description: Oyuncuyu kalıcı susturur
+    usage: "/mute <oyuncu> [-s] [sebep]"
+    aliases: [sustur]
+  tempmute:
+    description: Oyuncuyu süreli susturur
+    usage: "/tempmute <oyuncu> <süre> [-s] [sebep]"
+    aliases: [tsustur]
+  unmute:
+    description: Susturmayı kaldırır
+    usage: "/unmute <oyuncu>"
+  kick:
+    description: Oyuncuyu sunucudan atar
+    usage: "/kick <oyuncu> [-s] [sebep]"
+  warn:
+    description: Oyuncuyu uyarır
+    usage: "/warn <oyuncu> [-s] [sebep]"
+    aliases: [uyar]
+  unwarn:
+    description: Son uyarıyı kaldırır
+    usage: "/unwarn <oyuncu>"
+  warnings:
+    description: Aktif uyarıları listeler
+    usage: "/warnings <oyuncu>"
+    aliases: [uyarilar]
+  history:
+    description: Oyuncunun ceza geçmişi
+    usage: "/history <oyuncu> [sayfa]"
+    aliases: [sicil, gecmis]
+  check:
+    description: Oyuncu hakkında moderasyon bilgisi
+    usage: "/check <oyuncu>"
+    aliases: [bilgi]
+  sohbet:
+    description: Sohbeti yönetir
+    usage: "/sohbet <kapat|aç|temizle>"
+  sohbetkapat:
+    description: Sohbeti kapatır
+    usage: "/sohbetkapat"
+    aliases: [chatlock]
+  sohbetac:
+    description: Sohbeti açar
+    usage: "/sohbetac"
+    aliases: [sohbetaç, chatunlock]
+  sohbettemizle:
+    description: Sohbeti temizler
+    usage: "/sohbettemizle"
+    aliases: [cc, clearchat]
+  yavasmod:
+    description: Sohbet yavaş modu
+    usage: "/yavasmod <saniye|0>"
+    aliases: [slowmode]
+  freeze:
+    description: Oyuncuyu dondurur / çözer
+    usage: "/freeze <oyuncu>"
+    aliases: [dondur]
+  unfreeze:
+    description: Oyuncunun dondurmasını kaldırır
+    usage: "/unfreeze <oyuncu>"
+    aliases: [coz]
+  vanish:
+    description: Görünmez ol
+    usage: "/vanish"
+    aliases: [v]
+  invsee:
+    description: Oyuncunun envanterini aç
+    usage: "/invsee <oyuncu>"
+  staffchat:
+    description: Yetkili sohbeti
+    usage: "/sc [mesaj]"
+    aliases: [sc]
+  report:
+    description: Oyuncuyu şikayet et
+    usage: "/report <oyuncu> <sebep>"
+    aliases: [rapor]
+  banlist:
+    description: Aktif yasakları listeler
+    usage: "/banlist [sayfa]"
+  mutelist:
+    description: Aktif susturmaları listeler
+    usage: "/mutelist [sayfa]"
+  alts:
+    description: Aynı IP'deki hesapları gösterir
+    usage: "/alts <oyuncu>"
+  kickall:
+    description: Yetkili olmayan herkesi atar
+    usage: "/kickall [sebep]"
+  cezapanel:
+    description: Ceza paneli (GUI)
+    usage: "/cezapanel <oyuncu>"
+    aliases: [cp, panel]
+  modreload:
+    description: Ayarları yeniden yükler
+    usage: "/modreload"
+    aliases: [modpro]
+
+permissions:
+  modpro.*:
+    description: Tüm yetkiler
+    default: op
+    children:
+      modpro.ban: true
+      modpro.tempban: true
+      modpro.ipban: true
+      modpro.unban: true
+      modpro.unbanip: true
+      modpro.mute: true
+      modpro.tempmute: true
+      modpro.unmute: true
+      modpro.kick: true
+      modpro.warn: true
+      modpro.unwarn: true
+      modpro.warnings: true
+      modpro.history: true
+      modpro.check: true
+      modpro.chat: true
+      modpro.slowmode: true
+      modpro.freeze: true
+      modpro.vanish: true
+      modpro.vanish.see: true
+      modpro.invsee: true
+      modpro.invsee.edit: true
+      modpro.staffchat: true
+      modpro.banlist: true
+      modpro.mutelist: true
+      modpro.alts: true
+      modpro.kickall: true
+      modpro.panel: true
+      modpro.reload: true
+      modpro.notify: true
+      modpro.chat.bypass: true
+      modpro.ip: true
+      modpro.bypass: true
+  modpro.ban: {default: op}
+  modpro.tempban: {default: op}
+  modpro.ipban: {default: op}
+  modpro.unban: {default: op}
+  modpro.unbanip: {default: op}
+  modpro.mute: {default: op}
+  modpro.tempmute: {default: op}
+  modpro.unmute: {default: op}
+  modpro.kick: {default: op}
+  modpro.warn: {default: op}
+  modpro.unwarn: {default: op}
+  modpro.warnings: {default: op}
+  modpro.history: {default: op}
+  modpro.check: {default: op}
+  modpro.chat: {default: op}
+  modpro.slowmode: {default: op}
+  modpro.freeze: {default: op}
+  modpro.vanish: {default: op}
+  modpro.vanish.see: {default: op}
+  modpro.invsee: {default: op}
+  modpro.invsee.edit: {default: op}
+  modpro.staffchat: {default: op}
+  modpro.banlist: {default: op}
+  modpro.mutelist: {default: op}
+  modpro.alts: {default: op}
+  modpro.kickall: {default: op}
+  modpro.panel: {default: op}
+  modpro.reload: {default: op}
+  modpro.notify: {default: op}
+  modpro.chat.bypass: {default: op}
+  modpro.ip: {default: op}
+  modpro.bypass: {default: op}
+  modpro.report: {default: true}
